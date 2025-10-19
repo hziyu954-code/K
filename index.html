@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>台積電 K 線圖</title>
+
+  <!-- Chart.js 主程式 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- K 線圖外掛 -->
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@3.3.0/dist/chartjs-chart-financial.min.js"></script>
+
+  <style>
+    body {
+      font-family: "Microsoft JhengHei";
+      text-align: center;
+      background: #f5f5f5;
+    }
+    canvas {
+      margin-top: 30px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+  <h1>台積電 (2330) K 線圖</h1>
+  <canvas id="kLineChart" width="800" height="400"></canvas>
+
+  <script>
+    const ctx = document.getElementById('kLineChart').getContext('2d');
+
+    // 模擬台積電幾天的開高低收
+    const tsmcData = [
+      { x: '2025-10-10', o: 950, h: 960, l: 940, c: 955 },
+      { x: '2025-10-13', o: 955, h: 970, l: 950, c: 968 },
+      { x: '2025-10-14', o: 968, h: 975, l: 960, c: 962 },
+      { x: '2025-10-15', o: 962, h: 980, l: 958, c: 978 },
+      { x: '2025-10-16', o: 978, h: 982, l: 972, c: 975 },
+      { x: '2025-10-17', o: 975, h: 990, l: 970, c: 985 }
+    ];
+
+    new Chart(ctx, {
+      type: 'candlestick',
+      data: {
+        datasets: [{
+          label: '台積電股價',
+          data: tsmcData,
+          color: {
+            up: '#e74c3c',
+            down: '#2ecc71',
+            unchanged: '#999'
+          }
+        }]
+      },
+      options: {
+        plugins: {
+          legend: { display: false },
+          title: {
+            display: true,
+            text: '台積電近期K線圖',
+            font: { size: 18 }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { maxRotation: 0 },
+            adapters: { date: { locale: 'zh-TW' } }
+          },
+          y: { beginAtZero: false }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
